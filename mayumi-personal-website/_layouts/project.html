@@ -1,0 +1,16 @@
+---
+layout: default
+---
+<article class="content-page project-detail">
+  <p class="eyebrow">{{ page.category }}{% if page.year %} · {{ page.year }}{% endif %}</p>
+  <h1>{{ page.title }}</h1>
+  {% if page.subtitle %}<p class="hero-intro">{{ page.subtitle }}</p>{% endif %}
+  <div class="project-image detail-image {{ page.image_class | default: 'image-film' }}"><span>{{ page.image_label | default: "ARCHIVAL MATERIAL" }}</span></div>
+  <div class="project-facts">
+    {% if page.institution %}<div><span>Institution</span><strong>{{ page.institution }}</strong></div>{% endif %}
+    {% if page.material %}<div><span>Material</span><strong>{{ page.material }}</strong></div>{% endif %}
+    {% if page.role %}<div><span>Role</span><strong>{{ page.role }}</strong></div>{% endif %}
+  </div>
+  <div class="prose">{{ content }}</div>
+  <a class="text-link back-link" href="{% if page.lang == 'es' %}{{ '/es/proyectos/' | relative_url }}{% else %}{{ '/projects/' | relative_url }}{% endif %}">← {% if page.lang == "es" %}Volver a proyectos{% else %}Back to projects{% endif %}</a>
+</article>
