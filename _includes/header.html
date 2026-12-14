@@ -1,0 +1,27 @@
+{% assign is_es = false %}{% if page.lang == "es" %}{% assign is_es = true %}{% endif %}
+<header class="site-header">
+  <a class="brand" href="{% if is_es %}{{ '/es/' | relative_url }}{% else %}{{ '/' | relative_url }}{% endif %}">
+    <span class="brand-name">Mayumi Romina Higa</span>
+    <span class="brand-subtitle">CONSERVATION · RESTORATION · RESEARCH</span>
+  </a>
+  <div class="header-right">
+    <nav class="main-nav" aria-label="Main navigation">
+      {% if is_es %}
+        <a href="{{ '/es/' | relative_url }}">Inicio</a>
+        <a href="{{ '/es/sobre-mi/' | relative_url }}">Sobre mí</a>
+        <a href="{{ '/es/proyectos/' | relative_url }}">Proyectos</a>
+        <a href="{{ '/es/escritos/' | relative_url }}">Escritos</a>
+        <a href="{{ '/es/cv/' | relative_url }}">CV</a>
+        <a href="{{ '/es/contacto/' | relative_url }}">Contacto</a>
+      {% else %}
+        <a href="{{ '/' | relative_url }}">Home</a>
+        <a href="{{ '/about/' | relative_url }}">About</a>
+        <a href="{{ '/projects/' | relative_url }}">Projects</a>
+        <a href="{{ '/writing/' | relative_url }}">Writing</a>
+        <a href="{{ '/cv/' | relative_url }}">CV</a>
+        <a href="{{ '/contact/' | relative_url }}">Contact</a>
+      {% endif %}
+    </nav>
+    <div class="language-switch"><a class="{% unless is_es %}active{% endunless %}" href="{{ '/' | relative_url }}">EN</a><span>/</span><a class="{% if is_es %}active{% endif %}" href="{{ '/es/' | relative_url }}">ES</a></div>
+  </div>
+</header>

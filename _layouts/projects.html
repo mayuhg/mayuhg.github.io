@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<section class="listing-page">
+  <p class="eyebrow">{% if page.lang == "es" %}PORTFOLIO{% else %}PORTFOLIO{% endif %}</p>
+  <h1>{{ page.title }}</h1>
+  <div class="listing-intro prose">{{ content }}</div>
+  <div class="project-grid listing-grid">
+    {% assign projects = site.projects | where: "lang", page.lang | sort: "date" | reverse %}
+    {% for project in projects %}
+      <a class="project-card" href="{{ project.url | relative_url }}">
+        <div class="project-image {{ project.image_class | default: 'image-film' }}"><span>{{ project.image_label | default: "ARCHIVAL MATERIAL" }}</span></div>
+        <p class="card-meta">{{ project.category }} · {{ project.year }}</p>
+        <h2>{{ project.title }}</h2>
+        <p class="card-description">{{ project.description }}</p>
+      </a>
+    {% endfor %}
+  </div>
+  {% if projects.size == 0 %}<p class="empty-note">Add project files to the <code>_projects</code> folder.</p>{% endif %}
+</section>

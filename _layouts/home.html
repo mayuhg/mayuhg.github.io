@@ -1,0 +1,61 @@
+---
+layout: default
+---
+{% assign is_es = false %}{% if page.lang == "es" %}{% assign is_es = true %}{% endif %}
+<section class="hero">
+  <p class="eyebrow">{% if is_es %}SITIO PERSONAL · CONSERVACIÓN Y RESTAURACIÓN{% else %}PERSONAL WEBSITE · CONSERVATION & RESTORATION{% endif %}</p>
+  <h1>{% if is_es %}Conservación, restauración y patrimonio audiovisual.{% else %}Conservation, restoration & audiovisual heritage.{% endif %}</h1>
+  <p class="hero-intro">{% if is_es %}Una práctica profesional dedicada a la preservación de colecciones fotográficas y audiovisuales, entre los entornos analógicos y digitales.{% else %}An independent practice dedicated to the preservation of photographic and audiovisual collections across analogue and digital environments.{% endif %}</p>
+  <p class="location-note">{% if is_es %}Buenos Aires · Colaboraciones internacionales{% else %}Buenos Aires · International collaborations{% endif %}</p>
+</section>
+
+<section class="feature-band">
+  <div class="feature-copy">
+    <p class="eyebrow">{% if is_es %}ÁREAS DE TRABAJO{% else %}AREAS OF PRACTICE{% endif %}</p>
+    <h2>{% if is_es %}Cuidar los materiales. Comprender sus historias.{% else %}Caring for materials. Understanding their histories.{% endif %}</h2>
+    <p>{% if is_es %}Conservación preventiva e interventiva, digitalización, restauración digital e investigación en archivos.{% else %}Preventive and interventive conservation, digitisation, digital restoration and archival research.{% endif %}</p>
+  </div>
+  <div class="feature-art" role="img" aria-label="Abstract illustration inspired by archival film">
+    <span class="reel reel-one"></span><span class="reel reel-two"></span>
+    <span class="film-label">ARCHIVE<br> / 35 MM</span>
+  </div>
+</section>
+
+<section class="section-block">
+  <div class="section-heading">
+    <div><p class="eyebrow">{% if is_es %}SELECCIÓN{% else %}SELECTED WORK{% endif %}</p><h2>{% if is_es %}Proyectos{% else %}Projects{% endif %}</h2></div>
+    <a class="text-link" href="{% if is_es %}{{ '/es/proyectos/' | relative_url }}{% else %}{{ '/projects/' | relative_url }}{% endif %}">{% if is_es %}Ver todos ↗{% else %}View all ↗{% endif %}</a>
+  </div>
+  <div class="project-grid">
+    {% assign visible_projects = site.projects | where: "lang", page.lang | slice: 0, 4 %}
+    {% for project in visible_projects %}
+      <a class="project-card" href="{{ project.url | relative_url }}">
+        <div class="project-image {{ project.image_class | default: 'image-film' }}"><span>{{ project.image_label | default: "ARCHIVAL MATERIAL" }}</span></div>
+        <p class="card-meta">{{ project.category }} · {{ project.year }}</p>
+        <h3>{{ project.title }}</h3>
+        <p class="card-description">{{ project.excerpt | default: project.description | strip_html | truncate: 115 }}</p>
+      </a>
+    {% endfor %}
+    {% if visible_projects.size == 0 %}
+      <div class="empty-note">{% if is_es %}Tus proyectos aparecerán aquí cuando agregues las primeras fichas.{% else %}Your projects will appear here once you add your first project pages.{% endif %}</div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section-block writing-preview">
+  <div class="section-heading">
+    <div><p class="eyebrow">{% if is_es %}CUADERNO{% else %}NOTEBOOK{% endif %}</p><h2>{% if is_es %}Últimos escritos{% else %}Latest writing{% endif %}</h2></div>
+    <a class="text-link" href="{% if is_es %}{{ '/es/escritos/' | relative_url }}{% else %}{{ '/writing/' | relative_url }}{% endif %}">{% if is_es %}Todos los textos ↗{% else %}All writing ↗{% endif %}</a>
+  </div>
+  {% assign visible_posts = site.posts | where: "lang", page.lang | slice: 0, 3 %}
+  {% for post in visible_posts %}
+    <article class="post-row">
+      <time>{{ post.date | date: "%d.%m.%Y" }}</time>
+      <div><p class="card-meta">{{ post.category }}</p><h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt | strip_html | truncate: 150 }}</p></div>
+      <span class="row-arrow">↗</span>
+    </article>
+  {% endfor %}
+  {% if visible_posts.size == 0 %}
+    <p class="empty-note">{% if is_es %}Las nuevas entradas del blog aparecerán aquí.{% else %}New blog entries will appear here.{% endif %}</p>
+  {% endif %}
+</section>
