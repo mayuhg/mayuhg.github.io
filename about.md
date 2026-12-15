@@ -10,4 +10,4 @@ I am a conservation and restoration specialist working across analogue and digit
 
 My practice brings together the care of photographic and moving-image collections, film preservation, digitisation, digital restoration and archival research.
 
-This page is a work in progress. Replace this introduction with your biography, education, professional experience and areas of interest.
+This page is a work in progress. 
