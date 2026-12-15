@@ -14,12 +14,12 @@ image_label: "MATERIAL FÍLMICO · IMAGEN DEL PROYECTO"
 ---
 ## Contexto
 
-Describí la colección, su historia y las necesidades de preservación que dieron origen al proyecto.
+Descripció
 
 ## Trabajo realizado
 
-Describí tu participación, los procesos de examen y documentación, las intervenciones de conservación o reparación, la digitalización o restauración y las decisiones relevantes.
+Actividades realizadas
 
 ## Observaciones
 
-Agregá resultados, agradecimientos y referencias cuando corresponda. Publicá únicamente imágenes e información que tengas autorización para compartir.
+Resultados, agradecimientos y referencias cuando corresponda.
