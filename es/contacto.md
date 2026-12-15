@@ -6,6 +6,7 @@ permalink: /es/contacto/
 ---
 Para consultas profesionales y colaboraciones:
 
-**Correo:** agrega-tu-correo-profesional@example.com
+**Correo:** mayu.higa@gmail.com
 
-También podés incorporar enlaces a LinkedIn, ORCID u otros perfiles profesionales.
+LinkedIn
+Orcid
