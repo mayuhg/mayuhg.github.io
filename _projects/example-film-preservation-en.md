@@ -14,12 +14,12 @@ image_label: "FILM MATERIAL · PROJECT IMAGE"
 ---
 ## Context
 
-Describe the collection, its history and the preservation needs that motivated the project.
+Collection(s), history and the preservation needs that motivated the project.
 
 ## Work carried out
 
-Describe your role, the examination and documentation process, conservation or repair actions, digitisation or restoration workflow, and any relevant decisions.
+Role and activities.
 
 ## Notes
 
-Add outcomes, acknowledgements and references where appropriate. Only publish images and information you are authorised to share.
+Outcomes, acknowledgements and references.
